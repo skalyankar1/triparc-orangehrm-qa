@@ -1,0 +1,59 @@
+name: e2e
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 1-5' # weekday mornings, the demo changes without notice
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      # Empty unless set in repo secrets/vars, in which case env.ts falls back to the public demo.
+      ORANGEHRM_BASE_URL: ${{ vars.ORANGEHRM_BASE_URL }}
+      ORANGEHRM_ADMIN_USER: ${{ secrets.ORANGEHRM_ADMIN_USER }}
+      ORANGEHRM_ADMIN_PASSWORD: ${{ secrets.ORANGEHRM_ADMIN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+
+      # Release gate: everything except tests pinned to known, reported defects.
+      - name: Gate (excludes @known-defect)
+        run: npx playwright test --grep-invert @known-defect
+
+      # Known-defect tests run and report but don't block. If one starts passing, the bug is
+      # fixed: drop the tag and it becomes a normal regression test.
+      - name: Known defects (non-blocking)
+        if: always()
+        continue-on-error: true
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report-defects
+        run: npx playwright test --grep @known-defect --output test-results-defects
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            playwright-report-defects/
+            test-results/
+            test-results-defects/
+          retention-days: 14

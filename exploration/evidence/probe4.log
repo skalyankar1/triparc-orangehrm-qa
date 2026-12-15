@@ -1,0 +1,41 @@
+## create employee -> 200 {"data":{"empNumber":234,"lastName":"qap2080396","firstName":"Probe","middleName":"","employeeId":null,"terminationId":null},"meta":[],"rels":[]}
+## create user "qap2080396p7a" pw="abcdefg" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}}
+## create user "qap2080396p8a" pw="abcdefg1" -> 200 {"data":{"id":106,"userName":"qap2080396p8a","deleted":false,"status":true,"employee":{"empNumber":234,"employeeId":null,"firstName":"Probe","middleName":"","la
+## create user "qap2080396p8A" pw="Abcdefg1" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["username"]}}}
+## create user "qap2080396p71" pw="1234567" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}}
+## create user "qap2080396p8a" pw="aaaaaaaa" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["username","password"]}}}
+## create user "qap2080396p8P" pw="Passw0rd" -> 200 {"data":{"id":107,"userName":"qap2080396p8P","deleted":false,"status":true,"employee":{"empNumber":234,"employeeId":null,"firstName":"Probe","middleName":"","la
+## create user "qap2080396p64a" pw="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}}
+## create user "qap2080396p66a" pw="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}}
+## create user "qap2080396xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" pw="Probe!2345a" -> 200 {"data":{"id":108,"userName":"qap2080396xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","deleted":false,"status":true,"employee":{"empNumber":234,"employeeId":null,"firstName":
+## create user "qap2080396xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" pw="Probe!2345a" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["username"]}}}
+Empty-submit errors: [
+  'Required',
+  'Required',
+  'Required',
+  'Required',
+  'Required',
+  'Passwords do not match'
+]
+Weak/mismatch errors: [ 'Should have at least 7 characters', 'Passwords do not match' ]
+UI POST payload: {"username":"qap2080396ui","password":"Probe!2345a","status":true,"userRoleId":2,"empNumber":234}
+UI search trimmed ->  (18) Records Found
+## create user "qap2080396term" pw="Probe!2345a" -> 200 {"data":{"id":110,"userName":"qap2080396term","deleted":false,"status":true,"employee":{"empNumber":234,"employeeId":null,"firstName":"Probe","middleName":"","l
+## termination reasons -> 200 {"data":[{"id":3,"name":"Contract Not Renewed"},{"id":7,"name":"Deceased"},{"id":10,"name":"Dismissed"},{"id":9,"name":"Laid-off"},{"id":1,"name":"Other"}],"met
+## terminate employee -> 200 {"data":{"id":2,"note":"probe","date":"2026-12-01","terminationReason":{"id":3,"name":"Contract Not Renewed"}},"meta":{"empNumber":234},"rels":[]}
+Terminated employee login -> https://opensource-demo.orangehrmlive.com/web/index.php/auth/login [ 'Employee is terminated' ]
+## users list shows past employee? -> 200 {"data":[{"id":110,"userName":"qap2080396term","deleted":false,"status":true,"employee":{"empNumber":234,"employeeId":null,"firstName":"Probe","middleName":"","
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.oxd-layout-context')[22m
+
+    at <anonymous> (E:\Kishore\Freelance\triparc-orangehrm-qa\exploration\probe4.ts:95:129) {
+  log: [ "  - waiting for locator('.oxd-layout-context')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

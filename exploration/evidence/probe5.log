@@ -1,0 +1,30 @@
+## create employee qap2367695 -> 200 {"data":{"empNumber":237,"lastName":"qap2367695","firstName":"Probe","middleName":"","employeeId":null,"terminationId":null},"meta":[],"rels":[]}
+## create user qap2367695self -> 200 {"data":{"id":113,"userName":"qap2367695self","deleted":false,"status":true,"employee":{"empNumber":237,"employeeId":null,"firstName":"Probe","middleName":"","lastName":"qap2367695","terminationId":nu
+Self-edit form role/status classes: oxd-select-text oxd-select-text--active | oxd-select-text oxd-select-text--active
+Own row action buttons: 2 | checkbox disabled? false
+## admin demotes SELF to ESS via API -> 200 {"data":{"id":113,"userName":"qap2367695self","deleted":false,"status":true,"employee":{"empNumber":237,"employeeId":null,"firstName":"Probe","middleName":"","lastName":"qap2367695","terminationId":nu
+## state of self after self-demotion -> 200 {"data":{"id":113,"userName":"qap2367695self","deleted":false,"status":true,"employee":{"empNumber":237,"employeeId":null,"firstName":"Probe","middleName":"","lastName":"qap2367695","terminationId":nu
+## self session after self-demotion -> 401 {"error":{"status":401,"message":"Session expired"}}
+## create employee qap2367695b -> 200 {"data":{"empNumber":239,"lastName":"qap2367695b","firstName":"Probe","middleName":"","employeeId":null,"terminationId":null},"meta":[],"rels":[]}
+## create user qap2367695cas -> 200 {"data":{"id":114,"userName":"qap2367695cas","deleted":false,"status":true,"employee":{"empNumber":239,"employeeId":null,"firstName":"Probe","middleName":"","lastName":"qap2367695b","terminationId":nu
+## delete employee that owns a user -> 200 {"data":["239"],"meta":[],"rels":[]}
+## user record after employee deletion -> 404 {"error":{"status":"404","message":"Record Not Found"}}
+## users search after employee deletion -> 200 {"data":[],"meta":{"total":0},"rels":[]}
+## orphan live session -> 401 {"error":{"status":401,"message":"Session expired"}}
+login as user of deleted employee -> https://opensource-demo.orangehrmlive.com/web/index.php/auth/login [ 'Invalid credentials' ]
+## create job title -> 200 {"data":{"id":30,"title":"qap2367695 QA","description":null,"note":null,"jobSpecification":{"id":null,"filename":null,"fileType":null,"fileSize":null}},"meta":[],"rels":[]}
+## dup job title "qap2367695 QA" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["title"]}}}
+## dup job title "qap2367695 qa" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["title"]}}}
+## dup job title " qap2367695 QA " -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["title"]}}}
+## dup job title "qap2367695  QA" -> 200 {"data":{"id":31,"title":"qap2367695  QA","description":null,"note":null,"jobSpecification":{"id":null,"filename":null,"fileType":null,"fileSize":null}},"meta":[],"rels":[]}
+## create skill -> 200 {"data":{"id":25,"name":"qap2367695Skill","description":null},"meta":[],"rels":[]}
+## dup skill "qap2367695skill" -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"]}}}
+## dup skill " qap2367695Skill " -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"]}}}
+## create user qap2367695pw -> 200 {"data":{"id":115,"userName":"qap2367695pw","deleted":false,"status":true,"employee":{"empNumber":237,"employeeId":null,"firstName":"Probe","middleName":"","lastName":"qap2367695","terminationId":null
+## change pw: wrong current -> 422 {"error":{"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["currentPassword"]}}}
+## change pw: same as current -> 200 {"data":{"id":115,"userName":"qap2367695pw","deleted":false,"status":true,"employee":{"empNumber":237,"employeeId":null,"firstName":"Probe","middleName":"","lastName":"qap2367695","terminationId":null
+## change pw: weak -> 401 {"error":{"status":401,"message":"Session expired"}}
+## cleanup users -> 200 {"data":["113","115"],"meta":[],"rels":[]}
+## cleanup employees -> 200 {"data":["237"],"meta":[],"rels":[]}
+## cleanup titles -> 200 {"data":["30","31"],"meta":[],"rels":[]}
+## cleanup skills -> 200 {"data":["25"],"meta":[],"rels":[]}

@@ -1,0 +1,18 @@
+domcontentloaded 14391 ms
+login form usable 15242 ms
+load 15244 ms
+slowest finished:
+ 13205ms https://opensource-demo.orangehrmlive.com/web/dist/js/chunk-vendors.js?v=1795600267836
+  8374ms https://opensource-demo.orangehrmlive.com/web/dist/js/app.js?v=1795600267836
+  6343ms https://opensource-demo.orangehrmlive.com/web/dist/css/app.css?v=1795600267836
+  5618ms https://opensource-demo.orangehrmlive.com/web/dist/css/chunk-vendors.css?v=1795600267836
+  1058ms https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+   781ms https://opensource-demo.orangehrmlive.com/web/index.php/core/i18n/messages
+still pending:
+  https://opensource-demo.orangehrmlive.com/web/images/ohrm_branding.png?v=1795600267836
+  https://opensource-demo.orangehrmlive.com/web/images/ohrm_logo.png
+  https://opensource-demo.orangehrmlive.com/web/dist/img/blob.svg
+  https://opensource-demo.orangehrmlive.com/web/dist/fonts/nunito-sans-v6-latin-ext_latin-800.woff2
+  https://opensource-demo.orangehrmlive.com/web/dist/fonts/nunito-sans-v6-latin-ext_latin-regular.woff2
+  https://opensource-demo.orangehrmlive.com/web/dist/fonts/bootstrap-icons.woff2
+  https://opensource-demo.orangehrmlive.com/web/dist/fonts/nunito-sans-v6-latin-ext_latin-600.woff2

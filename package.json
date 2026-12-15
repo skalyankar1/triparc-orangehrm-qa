@@ -1,0 +1,25 @@
+{
+  "name": "triparc-orangehrm-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA Lead assignment: Playwright + TypeScript suite for OrangeHRM Admin user management and role access.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:gate": "playwright test --grep-invert @known-defect",
+    "test:defects": "playwright test --grep @known-defect",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "sweep": "tsx scripts/sweep-test-data.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

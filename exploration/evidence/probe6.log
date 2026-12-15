@@ -1,0 +1,12 @@
+Own row buttons html: [
+  '<i data-v-bddebfba="" data-v-f5c763eb="" class="oxd-icon bi-',
+  '<i data-v-bddebfba="" data-v-f5c763eb="" class="oxd-icon bi-'
+]
+Dialog visible? false
+Toasts: [ 'Error\n\nCannot be deleted\n\n×' ]
+Rows for employee: 2
+UI bulk delete (self+other) -> {"ids":[118]} 200 {"data":["118"],"meta":[],"rels":[]}
+Toasts: [ 'Success\n\nSuccessfully Deleted\n\n×' ]
+other still exists? 404
+Unselected employee name errors: [ 'Invalid' ]
+cleanup 200 200

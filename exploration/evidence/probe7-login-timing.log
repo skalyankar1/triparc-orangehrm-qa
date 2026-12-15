@@ -1,0 +1,16 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.goto: Timeout 60000ms exceeded.
+Call log:
+[2m  - navigating to "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", waiting until "load"[22m
+
+    at <anonymous> (E:\Kishore\Freelance\triparc-orangehrm-qa\exploration\probe7-login-timing.ts:28:12) {
+  log: [
+    '  - navigating to "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", waiting until "load"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0
